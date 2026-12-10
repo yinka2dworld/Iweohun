@@ -3,11 +3,19 @@
     "activeCommit": 0,
     "commits": [
         {
-            "activePatchIndex": 0,
+            "activePatchIndex": 2,
             "patches": [
                 {
                     "date": 1756268339482,
                     "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759039678658,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -14,9 +14,9 @@\n   const [searchWord, setSearchWord] = useState('');\n   const [isPending, setIsPending] = useState(false);\n   const [results, setResults] = useState([]);\n   const [error, setError] = useState(null);\n-  const apiUrl = Constants.expoConfig?.extra?.API_BASE_URL;\n+  const apiUrl = Constants.expoConfig.extra?.API_BASE_URL;\n \n   const backgroundColor = useThemeColor({}, 'background');\n  const textColor = useThemeColor({}, 'text');\n \n"
+                },
+                {
+                    "date": 1759041804259,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -14,9 +14,9 @@\n   const [searchWord, setSearchWord] = useState('');\n   const [isPending, setIsPending] = useState(false);\n   const [results, setResults] = useState([]);\n   const [error, setError] = useState(null);\n-  const apiUrl = Constants.expoConfig.extra?.API_BASE_URL;\n+  const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;\n \n   const backgroundColor = useThemeColor({}, 'background');\n  const textColor = useThemeColor({}, 'text');\n \n"
                 }
             ],
             "date": 1756268339482,

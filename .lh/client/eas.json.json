@@ -3,7 +3,7 @@
     "activeCommit": 0,
     "commits": [
         {
-            "activePatchIndex": 1,
+            "activePatchIndex": 3,
             "patches": [
                 {
                     "date": 1756745948830,
@@ -12,6 +12,14 @@
                 {
                     "date": 1757762453375,
                     "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,25 +0,0 @@\n-{\r\n-  \"cli\": {\r\n-    \"version\": \">= 3.0.0\"\r\n-  },\r\n-  \"build\": {\r\n-    \"development\": {\r\n-      \"developmentClient\": true,\r\n-      \"distribution\": \"internal\"\r\n-    },\r\n-    \"preview\": {\r\n-      \"distribution\": \"internal\"\r\n-    },\r\n-    \"production\": {\r\n-      \"android\": {\r\n-        \"buildType\": \"app-bundle\"\r\n-      },\r\n-      \"ios\": {\r\n-        \"buildType\": \"release\"\r\n-      }\r\n-    }\r\n-  },\r\n-  \"submit\": {\r\n-    \"production\": {}\r\n-  }\r\n-}\r\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1759038965036,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,1 +1,30 @@\n-\n+{\n+  \"cli\": {\n+    \"version\": \">= 16.18.0\",\n+    \"appVersionSource\": \"remote\"\n+  },\n+  \"build\": {\n+    \"development\": {\n+      \"developmentClient\": true,\n+      \"distribution\": \"internal\",\n+      \"android\": {\n+        \"buildType\": \"apk\"\n+      }\n+    },\n+    \"preview\": {\n+      \"distribution\": \"internal\",\n+      \"android\": {\n+        \"buildType\": \"apk\"\n+      }\n+    },\n+    \"production\": {\n+      \"autoIncrement\": true,\n+      \"android\": {\n+        \"buildType\": \"app-bundle\"\n+      }\n+  }\n+  },\n+  \"submit\": {\n+    \"production\": {}\n+  }\n+}\n"
+                },
+                {
+                    "date": 1759045407325,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,12 +1,10 @@\n {\n   \"cli\": {\n-    \"version\": \">= 16.18.0\",\n-    \"appVersionSource\": \"remote\"\n+    \"version\": \">= 3.19.0\"\n   },\n   \"build\": {\n     \"development\": {\n-      \"developmentClient\": true,\n       \"distribution\": \"internal\",\n       \"android\": {\n         \"buildType\": \"apk\"\n       }\n@@ -14,16 +12,16 @@\n     \"preview\": {\n       \"distribution\": \"internal\",\n       \"android\": {\n         \"buildType\": \"apk\"\n+      },\n+      \"ios\": {\n+        \"simulator\": true\n       }\n     },\n     \"production\": {\n-      \"autoIncrement\": true,\n-      \"android\": {\n-        \"buildType\": \"app-bundle\"\n-      }\n-  }\n+      \"distribution\": \"store\"\n+    }\n   },\n   \"submit\": {\n     \"production\": {}\n   }\n"
                 }
             ],
             "date": 1756745948830,

@@ -35,7 +35,7 @@ export default function BookDetails() {
   const [hasListened, setHasListened] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
 
-  const apiUrl = Constants.expoConfig?.extra?.API_BASE_URL;
+  const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;
   const backgroundColor = useThemeColor({}, 'background');
   const primaryColor = useThemeColor({}, 'primary');
 

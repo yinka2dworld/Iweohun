@@ -15,7 +15,7 @@ const BookRatings = ({ bookId }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const apiUrl = Constants?.expoConfig?.extra?.API_BASE_URL;
+  const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;
   const primaryColor = useThemeColor({}, 'primary');
 
   useEffect(() => {

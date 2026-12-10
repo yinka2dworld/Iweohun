@@ -1,0 +1,22 @@
+{
+    "sourceFile": "client/components/Related.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759039647605,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759041781747,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -15,9 +15,9 @@\n import * as SecureStore from 'expo-secure-store';\n import { useRouter } from 'expo-router';\n \n const Related = ({ bookId }) => {\n- \n+ const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;\n   const router = useRouter();\n \n   const backgroundColor = useThemeColor({}, 'background');\n   const primaryColor = useThemeColor({}, 'primary');\n"
+                }
+            ],
+            "date": 1759039647605,
+            "name": "Commit-0",
+            "content": "import tw from 'twrnc';\nimport React, { useEffect, useState } from 'react';\nimport {\n  TouchableOpacity,\n  Image,\n  ActivityIndicator,\n  FlatList,\n  View,\n} from 'react-native';\nimport axios from 'axios';\nimport Constants from 'expo-constants';\nimport { ThemedText } from '@/components/ThemedText';\nimport { ThemedView } from '@/components/ThemedView';\nimport { useThemeColor } from '@/hooks/useThemeColor';\nimport * as SecureStore from 'expo-secure-store';\nimport { useRouter } from 'expo-router';\n\nconst Related = ({ bookId }) => {\n  const apiUrl = Constants.expoConfig?.extra.API_BASE_URL;\n  const router = useRouter();\n\n  const backgroundColor = useThemeColor({}, 'background');\n  const primaryColor = useThemeColor({}, 'primary');\n  const secondaryColor = useThemeColor({}, 'secondary');\n  const textColor = '#070c70';\n\n  const [relatedBooks, setRelatedBooks] = useState([]);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    const fetchRelatedBooks = async () => {\n      try {\n        const token = await SecureStore.getItemAsync('authToken');\n        const response = await axios.get(`${apiUrl}/relatedBooks/${bookId}`, {\n          headers: {\n            Authorization: `Bearer ${token}`,\n          },\n        });\n        setRelatedBooks(response.data.relatedBooks);\n      } catch (error) {\n        console.error('Error fetching related books:', error);\n      } finally {\n        setLoading(false);\n      }\n    };\n\n    fetchRelatedBooks();\n  }, [bookId]);\n\n  if (loading) {\n    return (\n      <ThemedView style={[tw`flex-1 justify-center items-center`, { backgroundColor }]}>\n        <ActivityIndicator size=\"large\" color={primaryColor} />\n      </ThemedView>\n    );\n  }\n\n  return (\n    <ThemedView style={[tw`p-4`, { backgroundColor }]}>\n      <FlatList\n        data={relatedBooks}\n        keyExtractor={(item) => item._id}\n        showsVerticalScrollIndicator={false}\n        renderItem={({ item }) => (\n          <TouchableOpacity\n            style={[\n              tw`flex-row items-center p-4 rounded-lg mb-4 border border-gray-300`]}\n            onPress={() => router.push(`/book-details/${item._id}`)}\n          >\n            <Image\n              source={{ uri: item.bookCover }}\n              style={tw`w-10 h-15 rounded-md`}\n              resizeMode=\"cover\"\n            />\n            <View style={tw`ml-4 flex-1`}>\n              <ThemedText type=\"subtitle\" style={{ color: primaryColor }}>\n                {item.bookName}\n              </ThemedText>\n              <ThemedText type=\"link\" style={{ color: secondaryColor }}>\n                by {item.bookAuthor}\n              </ThemedText>\n            </View>\n          </TouchableOpacity>\n        )}\n      />\n    </ThemedView>\n  );\n};\n\nexport default Related;\n"
+        }
+    ]
+}

@@ -21,7 +21,7 @@ export default function TopChart() {
   const backgroundColor = useThemeColor({}, 'background');
   const secondaryColor = useThemeColor({}, 'secondary');
   const textColor = '#070c70';
-  const apiUrl = Constants.expoConfig?.extra?.API_BASE_URL;
+   const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;
 
   // ✅ Properly wrapped useFocusEffect
   useFocusEffect(

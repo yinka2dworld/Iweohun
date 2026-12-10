@@ -17,7 +17,7 @@ const Reviews = ({ bookId }) => {
   const inputRef = useRef(null);
   const colorScheme = useColorScheme(); // Get the current theme (light or dark)
   
-  const apiUrl = Constants.expoConfig?.extra?.API_BASE_URL;
+  const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;
   
   // Use the Colors object to get the correct colors based on the current theme
   const currentColors = Colors[colorScheme || 'light']; // Default to light theme

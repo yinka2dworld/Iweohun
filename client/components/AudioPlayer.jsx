@@ -26,7 +26,7 @@ const AudioPlayer = ({ onCloseExpand }) => {
     positionMillis,
     durationMillis,
     playbackRate,
-    downloadState,
+    // downloadState,
     pause,
     resume,
     stopAndUnload,

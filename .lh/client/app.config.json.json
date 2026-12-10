@@ -1,0 +1,30 @@
+{
+    "sourceFile": "client/app.config.json",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1759040053733,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759040059463,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -31,4 +31,6 @@\n       }\n     }\n   }\n }\n+\n+ \"https://iweohun-server.onrender.com\"\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1759040068958,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,36 @@\n+{\n+  \"expo\": {\n+    \"name\": \"Iweohun\",\n+    \"slug\": \"iweohun\",\n+    \"version\": \"1.0.0\",\n+    \"orientation\": \"portrait\",\n+    \"icon\": \"./assets/images/logo.png\",\n+    \"scheme\": \"iweohun\",\n+    \"userInterfaceStyle\": \"automatic\",\n+    \"ios\": {\n+      \"supportsTablet\": true,\n+      \"bundleIdentifier\": \"com.yourname.iweohun\",\n+      \"buildNumber\": \"1\",\n+      \"infoPlist\": {\n+        \"ITSAppUsesNonExemptEncryption\": false\n+      }\n+    },\n+    \"android\": {\n+      \"package\": \"com.yourname.iweohun\",\n+      \"versionCode\": 1,\n+      \"adaptiveIcon\": {\n+        \"foregroundImage\": \"./assets/images/logo.png\",\n+        \"backgroundColor\": \"#ffffff\"\n+      },\n+      \"permissions\": []\n+    },\n+    \"extra\": {\n+      \"API_BASE_URL\":process.env.API_BASE_URL,\n+      \"eas\": {\n+        \"projectId\": \"98768076-0022-444e-bbc9-3493f478cb0f\"\n+      }\n+    }\n+  }\n+}\n+\n+ \"https://iweohun-server.onrender.com\"\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1759040098455,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,72 +0,0 @@\n-{\n-  \"expo\": {\n-    \"name\": \"Iweohun\",\n-    \"slug\": \"iweohun\",\n-    \"version\": \"1.0.0\",\n-    \"orientation\": \"portrait\",\n-    \"icon\": \"./assets/images/logo.png\",\n-    \"scheme\": \"iweohun\",\n-    \"userInterfaceStyle\": \"automatic\",\n-    \"ios\": {\n-      \"supportsTablet\": true,\n-      \"bundleIdentifier\": \"com.yourname.iweohun\",\n-      \"buildNumber\": \"1\",\n-      \"infoPlist\": {\n-        \"ITSAppUsesNonExemptEncryption\": false\n-      }\n-    },\n-    \"android\": {\n-      \"package\": \"com.yourname.iweohun\",\n-      \"versionCode\": 1,\n-      \"adaptiveIcon\": {\n-        \"foregroundImage\": \"./assets/images/logo.png\",\n-        \"backgroundColor\": \"#ffffff\"\n-      },\n-      \"permissions\": []\n-    },\n-    \"extra\": {\n-      \"API_BASE_URL\":process.env.API_BASE_URL,\n-      \"eas\": {\n-        \"projectId\": \"98768076-0022-444e-bbc9-3493f478cb0f\"\n-      }\n-    }\n-  }\n-}\n-\n- \"https://iweohun-server.onrender.com\"\n-{\n-  \"expo\": {\n-    \"name\": \"Iweohun\",\n-    \"slug\": \"iweohun\",\n-    \"version\": \"1.0.0\",\n-    \"orientation\": \"portrait\",\n-    \"icon\": \"./assets/images/logo.png\",\n-    \"scheme\": \"iweohun\",\n-    \"userInterfaceStyle\": \"automatic\",\n-    \"ios\": {\n-      \"supportsTablet\": true,\n-      \"bundleIdentifier\": \"com.yourname.iweohun\",\n-      \"buildNumber\": \"1\",\n-      \"infoPlist\": {\n-        \"ITSAppUsesNonExemptEncryption\": false\n-      }\n-    },\n-    \"android\": {\n-      \"package\": \"com.yourname.iweohun\",\n-      \"versionCode\": 1,\n-      \"adaptiveIcon\": {\n-        \"foregroundImage\": \"./assets/images/logo.png\",\n-        \"backgroundColor\": \"#ffffff\"\n-      },\n-      \"permissions\": []\n-    },\n-    \"extra\": {\n-      \"API_BASE_URL\":process.env.API_BASE_URL,\n-      \"eas\": {\n-        \"projectId\": \"98768076-0022-444e-bbc9-3493f478cb0f\"\n-      }\n-    }\n-  }\n-}\n-\n- \"https://iweohun-server.onrender.com\"\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1759040053733,
+            "name": "Commit-0",
+            "content": "{\n  \"expo\": {\n    \"name\": \"Iweohun\",\n    \"slug\": \"iweohun\",\n    \"version\": \"1.0.0\",\n    \"orientation\": \"portrait\",\n    \"icon\": \"./assets/images/logo.png\",\n    \"scheme\": \"iweohun\",\n    \"userInterfaceStyle\": \"automatic\",\n    \"ios\": {\n      \"supportsTablet\": true,\n      \"bundleIdentifier\": \"com.yourname.iweohun\",\n      \"buildNumber\": \"1\",\n      \"infoPlist\": {\n        \"ITSAppUsesNonExemptEncryption\": false\n      }\n    },\n    \"android\": {\n      \"package\": \"com.yourname.iweohun\",\n      \"versionCode\": 1,\n      \"adaptiveIcon\": {\n        \"foregroundImage\": \"./assets/images/logo.png\",\n        \"backgroundColor\": \"#ffffff\"\n      },\n      \"permissions\": []\n    },\n    \"extra\": {\n      \"API_BASE_URL\":process.env.API_BASE_URL,\n      \"eas\": {\n        \"projectId\": \"98768076-0022-444e-bbc9-3493f478cb0f\"\n      }\n    }\n  }\n}\n"
+        }
+    ]
+}

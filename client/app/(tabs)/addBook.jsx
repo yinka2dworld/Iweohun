@@ -74,7 +74,7 @@ export default function AddScreen() {
 
   
   const router = useRouter();
-  const apiUrl = Constants.expoConfig?.extra?.API_BASE_URL;
+  const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;
 
   const backgroundColor = useThemeColor({}, 'background');
   const textColor = useThemeColor({}, 'text');

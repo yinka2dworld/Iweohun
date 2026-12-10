@@ -16,7 +16,7 @@ import * as SecureStore from 'expo-secure-store';
 import { useRouter } from 'expo-router';
 
 const Related = ({ bookId }) => {
-  const apiUrl = Constants.expoConfig?.extra?.API_BASE_URL;
+ const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;
   const router = useRouter();
 
   const backgroundColor = useThemeColor({}, 'background');

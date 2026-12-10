@@ -22,7 +22,7 @@ export default function Profile() {
   const [userData, setUserData] = useState({});
   const [loading, setLoading] = useState(true);
 
-  const apiUrl = Constants.expoConfig?.extra?.API_BASE_URL;
+  const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;
 
   const backgroundColor = useThemeColor({}, 'background');
   const buttonColor = '#070c70';

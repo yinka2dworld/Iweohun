@@ -15,7 +15,7 @@ export default function Searchbar() {
   const [isPending, setIsPending] = useState(false);
   const [results, setResults] = useState([]);
   const [error, setError] = useState(null);
-  const apiUrl = Constants.expoConfig?.extra?.API_BASE_URL;
+  const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;
 
   const backgroundColor = useThemeColor({}, 'background');
  const textColor = useThemeColor({}, 'text');

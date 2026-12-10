@@ -28,7 +28,7 @@ export default function AuthForm({ type }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const apiUrl = Constants.expoConfig?.extra?.API_BASE_URL;
+  const apiUrl = Constants.manifest?.extra?.API_BASE_URL || Constants.expoConfig?.extra?.API_BASE_URL;
   if (!apiUrl) {
     console.error("API_BASE_URL is not defined in app config");
   }
