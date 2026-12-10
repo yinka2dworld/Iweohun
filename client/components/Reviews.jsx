@@ -14,6 +14,9 @@ const Reviews = ({ bookId }) => {
   const [reviewText, setReviewText] = useState('');
   const [loading, setLoading] = useState(false);
   const [replyTo, setReplyTo] = useState(null);
+  const [replyName, setReplyName] = useState('');
+  const [username, setUsername] = useState('');
+  const [error, setError] = useState('');
   const inputRef = useRef(null);
   const colorScheme = useColorScheme(); // Get the current theme (light or dark)
   
@@ -29,6 +32,7 @@ const Reviews = ({ bookId }) => {
   const fetchReviews = async () => {
     const token = await SecureStore.getItemAsync('authToken');
     setLoading(true);
+    setError(null);
     try {
       const { data } = await axios.get(`${apiUrl}/bookReviews/${bookId}`, {
         headers: {
@@ -44,13 +48,11 @@ const Reviews = ({ bookId }) => {
   };
 
   const handleAddReview = async () => {
-    if (!reviewText.trim()) return;
+    const sendingText = reviewText.trim();
+    if (!sendingText || sending) return;
 
-    const sendingText = reviewText;
-    setReviewText('');
-    const replyingTo = replyTo;
-    setReplyTo(null);
-
+    setSending(true);
+    setError('');
     try {
       const token = await SecureStore.getItemAsync('authToken');
       const userId = await SecureStore.getItemAsync('userId');
@@ -90,63 +92,109 @@ const Reviews = ({ bookId }) => {
         {item.review}
       </Text>
 
-      <TouchableOpacity
-    style={tw`flex-row items-center self-end mt-1 mr-3`}
-    onPress={() => {
-      setReplyTo(item._id);
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 100);
-    }}
-  >
-    <MaterialCommunityIcons name="reply" size={16} color="#3B82F6" />
-    <Text style={tw`ml-1 text-sm text-blue-500 dark:text-blue-300`}>Reply</Text>
-  </TouchableOpacity>
-
-
-      {/* Nested Replies */}
-      {item.replies && item.replies.length > 0 && (
-        <View style={tw`border-l border-gray-300 dark:border-gray-600`}>
-          <FlatList
-            data={item.replies}
-            keyExtractor={(reply) => reply._id}
-            renderItem={renderReview}
-          />
+            <View style={tw`flex-row items-center mt-2`}>
+              <TouchableOpacity
+                accessibilityRole="button"
+                accessibilityLabel={`Reply to ${displayName}`}
+                onPress={() => handleReply(item)}
+                hitSlop={8}
+              >
+                <Text style={[tw`text-xs font-semibold`, { color: mutedColor }]}>Reply</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
         </View>
-      )}
-    </View>
-  );
+
+        {item.replies?.map((reply) => renderReview(reply, depth + 1))}
+      </View>
+    );
+  };
 
   return (
-    <KeyboardAvoidingView style={[tw`flex-1`, { backgroundColor: currentColors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-      {/* Static Header and Add Review Input */}
-      <View style={[tw`p-3`, { backgroundColor: currentColors.headerBackground }]}>
-        
+    <KeyboardAvoidingView
+      style={[tw`flex-1`, { backgroundColor }]}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    >
+      <View
+        style={[
+          tw`px-4 pt-3 pb-3 border-b`,
+          { backgroundColor: surfaceColor, borderColor },
+        ]}
+      >
+        {error ? (
+          <Text style={[tw`text-xs mb-2`, { color: dangerColor }]}>{error}</Text>
+        ) : null}
+
+        {replyTo ? (
+          <View style={tw`flex-row items-center justify-between mb-2`}>
+            <Text style={[tw`text-xs`, { color: mutedColor }]}>
+              Replying to <Text style={{ color: primaryColor }}>{replyName}</Text>
+            </Text>
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel="Cancel reply"
+              onPress={() => {
+                setReplyTo(null);
+                setReplyName('');
+              }}
+              hitSlop={8}
+            >
+              <MaterialCommunityIcons name="close" size={17} color={mutedColor} />
+            </TouchableOpacity>
+          </View>
+        ) : null}
+
         <View style={tw`flex-row items-center`}>
-          <TextInput
-            ref={inputRef}
+          <View
             style={[
-              tw`border rounded-lg px-3 py-2 flex-1 text-base`,
-              {
-                minHeight: 40,
-                maxHeight: 100,
-                color: currentColors.text,
-              },
+              tw`w-9 h-9 rounded-full items-center justify-center mr-3`,
+              { backgroundColor: surfaceAltColor },
             ]}
-            placeholder={replyTo ? 'Write a reply...' : 'Write a review...'}
-            value={reviewText}
-            onChangeText={setReviewText}
-            multiline
-            placeholderTextColor={currentColors.placeholder}
-          />
-          <TouchableOpacity onPress={handleAddReview} style={tw`ml-3`}>
-            <MaterialCommunityIcons name="send" size={28} color={currentColors.primary} />
-          </TouchableOpacity>
+          >
+            <Text style={[tw`text-xs font-bold`, { color: mutedColor }]}>
+              {username ? getInitials(username) : <MaterialCommunityIcons name="account" size={18} color={mutedColor} />}
+            </Text>
+          </View>
+
+          <View
+            style={[
+              tw`flex-1 flex-row items-center rounded-full px-4`,
+              { backgroundColor: surfaceAltColor, borderColor },
+            ]}
+          >
+            <TextInput
+              ref={inputRef}
+              style={[tw`flex-1 py-2 text-sm`, { color: textColor, maxHeight: 88 }]}
+              placeholder={replyTo ? 'Add a reply...' : 'Add a review...'}
+              value={reviewText}
+              onChangeText={setReviewText}
+              multiline
+              placeholderTextColor={placeholderColor}
+              accessibilityLabel={replyTo ? 'Write a reply' : 'Write a review'}
+            />
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel={replyTo ? 'Post reply' : 'Post review'}
+              disabled={!reviewText.trim() || sending}
+              onPress={handleAddReview}
+              style={tw`ml-2 p-1`}
+            >
+              {sending ? (
+                <ActivityIndicator size="small" color={primaryColor} />
+              ) : (
+                <MaterialCommunityIcons
+                  name="send"
+                  size={20}
+                  color={reviewText.trim() ? primaryColor : mutedColor}
+                />
+              )}
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
 
-      {/* Scrollable Review List */}
       <FlatList
+        style={tw`flex-1`}
         data={reviews}
         keyExtractor={(item) => item._id}
         renderItem={renderReview}
@@ -157,13 +205,10 @@ const Reviews = ({ bookId }) => {
           </Text>
         }
         ListFooterComponent={
-          loading ? (
-            <View style={tw`items-center justify-center`}>
-              <ActivityIndicator size="large" color={currentColors.primary} />
-            </View>
-          ) : null
+          loading ? <ActivityIndicator style={tw`py-4`} color={primaryColor} /> : null
         }
       />
+
     </KeyboardAvoidingView>
   );
 };
