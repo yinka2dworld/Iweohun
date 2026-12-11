@@ -1,13 +1,9 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-<<<<<<< HEAD
-import dotenv from 'dotenv';
-=======
 import mongoose from 'mongoose';
 import os from 'node:os';
 
->>>>>>> f2780159c4f959ab1a343223f0569019255c3da6
 import bookRoutes from './routes/bookRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import dbConnecter from './utils/db.js';
@@ -30,22 +26,6 @@ const app = express();
 app.disable('x-powered-by');
 if (process.env.TRUST_PROXY === 'true') app.set('trust proxy', 1);
 
-<<<<<<< HEAD
-server.use( cors({ origin: '*' }) );
-server.use(express.json());
-server.use(express.urlencoded({ extended: true }));
-
-// Simple health check used to verify the client can reach the API.
-server.get('/health', (req, res) => {
-    res.json({ status: 'ok', uptime: process.uptime() });
-});
-
-const startServer = async () => {
-    try {
-        // Connect to the database
-        await dbConnecter();
-        console.log('Database connected successfully');
-=======
 /* ------------------------------- Middleware ------------------------------- */
 
 const configuredOrigins = (process.env.CORS_ORIGIN || '*')
@@ -53,7 +33,6 @@ const configuredOrigins = (process.env.CORS_ORIGIN || '*')
   .map((origin) => origin.trim())
   .filter(Boolean);
 const allowAllOrigins = configuredOrigins.includes('*');
->>>>>>> f2780159c4f959ab1a343223f0569019255c3da6
 
 app.use(
   cors({
@@ -79,18 +58,6 @@ app.use((req, res, next) => {
   next();
 });
 
-<<<<<<< HEAD
-        // Start the server. Node listens on all interfaces by default (IPv4 + IPv6),
-        // so both localhost and phones on the LAN can reach it.
-        server.listen(port, () => {
-            console.log(`Server is running at http://localhost:${port}`);
-            console.log(`Reachable on your LAN at http://<your-ip>:${port}`);
-        });
-    } catch (err) {
-        console.error('Error starting the server:', err.message);
-        process.exit(1); 
-    }
-=======
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
@@ -119,7 +86,6 @@ const healthCheck = (req, res) => {
     storage: isCloudinaryConfigured ? 'cloudinary' : 'local',
     timestamp: new Date().toISOString(),
   });
->>>>>>> f2780159c4f959ab1a343223f0569019255c3da6
 };
 
 app.get('/', (req, res) => {

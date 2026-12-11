@@ -9,12 +9,13 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { AudioProvider } from '@/context/AudioContext';
 import AudioPlayerWrapper from '@/components/AudioPlayerWrapper';
 import { clearAuthSession, setUnauthorizedHandler } from '@/lib/api';
+import { ThemeSettingsProvider } from '@/context/ThemeContext';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
   // Splash screen may already be prevented (for example after Fast Refresh).
 });
 
-export default function RootLayout() {
+function RootLayoutContent() {
   const colorScheme = useColorScheme();
   const router = useRouter();
   const [loaded, fontError] = useFonts({
@@ -67,5 +68,13 @@ export default function RootLayout() {
         <StatusBar style="auto" />
       </AudioProvider>
     </ThemeProvider>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <ThemeSettingsProvider>
+      <RootLayoutContent />
+    </ThemeSettingsProvider>
   );
 }

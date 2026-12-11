@@ -28,6 +28,12 @@ const AudioPlayerWrapper = () => {
   if (!audioDetails || isKeyboardVisible) return null;
   if (pathname === '/') return null;
 
+  // The profile tab is a settings/account surface and should not be covered
+  // by the persistent mini-player. Keep the player available on the other
+  // tabs and detail screens.
+  const isProfileTab = segments[0] === '(tabs)' && segments[1] === 'profile';
+  if (isProfileTab) return null;
+
   const bottomOffset = segments.includes('(tabs)')
     ? TAB_BAR_CONTENT_HEIGHT + insets.bottom
     : insets.bottom;

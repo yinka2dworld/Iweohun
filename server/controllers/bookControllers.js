@@ -1,17 +1,9 @@
-<<<<<<< HEAD
-import Book from "../models/bookModel.js"
-import Review from "../models/reviewModel.js";
-import Rating from "../models/ratingModel.js";
-import { uploadToCloudinary, deleteFromCloudinary } from "../config/cloudinary.js"
-import mongoose from 'mongoose';
-=======
 import mongoose from 'mongoose';
 import Book from '../models/bookModel.js';
 import Review from '../models/reviewModel.js';
 import Rating from '../models/ratingModel.js';
 import User from '../models/userModel.js';
 import { uploadFile, deleteFile } from '../config/cloudinary.js';
->>>>>>> f2780159c4f959ab1a343223f0569019255c3da6
 
 const ADMIN_ROLES = ['admin', 'superAdmin'];
 const BOOK_MANAGER_ROLES = ['creator', 'admin', 'superAdmin'];
@@ -73,36 +65,10 @@ export const searchBook = async (req, res) => {
 
     return res.status(200).json({ books });
   } catch (error) {
-<<<<<<< HEAD
-    res.status(400).json({ message: 'Unable to fetch books', error });  
-  }
-}
-
-
-export const getBookRatings = async (req, res) => {
-  const { bookId } = req.params;
-  const userId = req.user?._id;
-
-  if (!mongoose.isValidObjectId(bookId)) {
-    return res.status(400).json({ message: 'Invalid book ID' });
-  }
-
-  try {
-    const ratings = await Rating.find({ bookId }).select('rating userId').lean();
-    const total = ratings.length;
-    const avgRating = total === 0 ? 0 : ratings.reduce((sum, r) => sum + r.rating, 0) / total;
-    const userRating = ratings.find((rating) => String(rating.userId) === String(userId))?.rating || 0;
-
-    return res.status(200).json({ avgRating, total, userRating });
-  } catch (err) {
-    console.error('Error fetching ratings:', err);
-    return res.status(500).json({ message: 'Failed to fetch rating stats' });
-=======
     console.error('Search API Error:', error);
     return res
       .status(500)
       .json({ message: 'Something went wrong. Please try again.', ...devError(error) });
->>>>>>> f2780159c4f959ab1a343223f0569019255c3da6
   }
 };
 
@@ -110,52 +76,6 @@ export const getBookRatings = async (req, res) => {
 /*                                   Books                                    */
 /* -------------------------------------------------------------------------- */
 
-<<<<<<< HEAD
-
-export const addBookRatings = async (req, res) => {
-  const userId = req.user?._id;
-  const { bookId, rating } = req.body;
-
-  if (!userId) {
-    return res.status(401).json({ message: 'Authentication required' });
-  }
-  if (!mongoose.isValidObjectId(bookId)) {
-    return res.status(400).json({ message: 'Invalid book ID' });
-  }
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-    return res.status(400).json({ message: 'Rating must be a whole number from 1 to 5' });
-  }
-
-  try {
-    const existing = await Rating.findOne({ userId, bookId });
-
-    if (existing) {
-      return res.status(409).json({
-        message: 'You have already rated this book.',
-        userRating: existing.rating,
-      });
-    }
-
-    await Rating.create({ userId, bookId, rating });
-
-    const ratings = await Rating.find({ bookId }).select('rating').lean();
-    const total = ratings.length;
-    const avgRating = total === 0 ? 0 : ratings.reduce((sum, item) => sum + item.rating, 0) / total;
-
-    return res.status(201).json({
-      message: 'Rating submitted successfully.',
-      avgRating,
-      total,
-      userRating: rating,
-    });
-  } catch (error) {
-    if (error.code === 11000) {
-      return res.status(409).json({ message: 'You have already rated this book.' });
-    }
-
-    console.error('Failed to submit rating:', error);
-    return res.status(500).json({ message: 'Failed to submit rating' });
-=======
 export const getBooks = async (req, res) => {
   try {
     const books = await Book.find({ status: 'isCertified' }).sort({ createdAt: -1 });
@@ -163,7 +83,6 @@ export const getBooks = async (req, res) => {
   } catch (error) {
     console.error('Error fetching books:', error);
     return res.status(500).json({ message: 'Unable to fetch books', ...devError(error) });
->>>>>>> f2780159c4f959ab1a343223f0569019255c3da6
   }
 };
 
@@ -336,21 +255,11 @@ export const updateBook = async (req, res) => {
   if (!isValidId(bookId)) return res.status(400).json({ message: 'Invalid book id' });
 
   try {
-<<<<<<< HEAD
-    const { bookId } = req.params;
-
-=======
->>>>>>> f2780159c4f959ab1a343223f0569019255c3da6
     const existingBook = await Book.findById(bookId);
     if (!existingBook) return res.status(404).json({ message: 'Book not found' });
 
     if (!isAdmin(req.user.role) && String(existingBook.postedBy) !== String(req.user._id)) {
       return res.status(403).json({ message: 'You can only edit books you created.' });
-    }
-    const isAdmin = ['admin', 'superAdmin'].includes(req.user.role);
-    const isOwner = String(existingBook.postedBy) === String(req.user._id);
-    if (!isAdmin && !isOwner) {
-      return res.status(403).json({ message: 'You are not authorized to update this book.' });
     }
 
     const files = getFiles(req);
@@ -407,20 +316,6 @@ export const updateBook = async (req, res) => {
       existingBook.chapters = processedChapters;
     }
 
-<<<<<<< HEAD
-    existingBook.bookCover = bookCoverUrl;
-    existingBook.bookName = req.body.bookName || existingBook.bookName;
-    existingBook.bookDescription = req.body.bookDescription || existingBook.bookDescription;
-    existingBook.bookAuthor = req.body.bookAuthor || existingBook.bookAuthor;
-    existingBook.reciter = req.body.reciter || existingBook.reciter;
-    existingBook.category = req.body.category || existingBook.category;
-    existingBook.language = req.body.language || existingBook.language;
-    if (typeof req.body.chaptersMeta !== 'undefined') {
-      existingBook.chapters = processedChapters;
-    }
-
-=======
->>>>>>> f2780159c4f959ab1a343223f0569019255c3da6
     const updatedBook = await existingBook.save();
     return res.status(200).json({
       message: 'Book updated successfully',
@@ -448,42 +343,9 @@ export const updateBook = async (req, res) => {
 };
 
 export const deleteBook = async (req, res) => {
-<<<<<<< HEAD
-    const { _id } = req.params;
-    try {
-      const book = await Book.findById(_id);
-      if (!book) {
-        return res.status(404).json({ message: 'Book not found' });
-      }
-      const isAdmin = ['superAdmin', 'admin'].includes(req.user.role);
-      const isOwner = String(book.postedBy) === String(req.user._id);
-      if (!isAdmin && !isOwner) {
-        return res.status(403).json({ message: 'You are not authorized to delete this book.' });
-      }
-    //  const { bookCover, bookAudio } = book;
-    //      try {
-    //          if (bookAudio) {
-    //          await deleteFromCloudinary(bookAudio);
-    //          }
-    //      if (bookCover) {
-    //          await deleteFromCloudinary(bookCover);
-    //         }
-    //      } catch (fileError) {
-    //         console.error('Error deleting files from Cloudinary:', fileError.message);
-    //         return res.status(500).json({ message: 'Error deleting associated files', error: fileError.message });
-    //      }
-      await Book.findByIdAndDelete(_id);
-      res.status(200).json({ message: 'Book deleted successfully' });
-    } catch (error) {
-      console.error('Error deleting book:', error.message);
-      res.status(500).json({ message: 'Failed to delete book', error: error.message });
-    }
-  };
-=======
   if (!isAdmin(req.user?.role)) {
     return res.status(403).json({ message: 'You are not authorized to delete books.' });
   }
->>>>>>> f2780159c4f959ab1a343223f0569019255c3da6
 
   const { _id } = req.params;
   if (!isValidId(_id)) return res.status(400).json({ message: 'Invalid book id' });

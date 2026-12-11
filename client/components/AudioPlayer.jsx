@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -20,7 +20,7 @@ import { useAudio } from '@/context/AudioContext';
 // safe-area inset, which is added separately via useSafeAreaInsets).
 const TAB_BAR_HEIGHT = 49;
 
-const AudioPlayer = ({ onCloseExpand }) => {
+const AudioPlayer = ({ bottomOffset, onCloseExpand }) => {
   const {
     audioDetails,
     isPlaying,
@@ -42,12 +42,15 @@ const AudioPlayer = ({ onCloseExpand }) => {
   // Standard mini-player placement: sit directly above the tab bar when a
   // tab screen is visible, otherwise flush to the bottom of the screen.
   const isInTabs = segments[0] === '(tabs)';
-  const miniPlayerBottom = isInTabs ? TAB_BAR_HEIGHT + insets.bottom : insets.bottom;
+  const miniPlayerBottom =
+    typeof bottomOffset === 'number'
+      ? bottomOffset
+      : isInTabs
+        ? TAB_BAR_HEIGHT + insets.bottom
+        : insets.bottom;
 
-  useEffect(() => {
-    // when audioDetails becomes null, collapse the player
-    if (!audioDetails) setIsExpanded(false);
-  }, [audioDetails]);
+  // AudioPlayerWrapper unmounts this component whenever audioDetails becomes
+  // null, so the expanded state resets naturally without an effect.
 
   if (!audioDetails) return null;
 
@@ -220,9 +223,34 @@ const AudioPlayer = ({ onCloseExpand }) => {
               </ThemedText>
             </View>
 
-            <TouchableOpacity onPress={togglePlay}>
-              <MaterialCommunityIcons name={isPlaying ? 'pause' : 'play'} size={40} color="#ff1493" />
-            </TouchableOpacity>
+            <View style={tw`flex-row items-center`}>
+              <TouchableOpacity
+                onPress={togglePlay}
+                disabled={loading}
+                style={tw`p-1`}
+                accessibilityRole="button"
+                accessibilityLabel={isPlaying ? 'Pause audiobook' : 'Play audiobook'}
+              >
+                {loading ? (
+                  <ActivityIndicator color="#ff1493" />
+                ) : (
+                  <MaterialCommunityIcons
+                    name={isPlaying ? 'pause' : 'play'}
+                    size={40}
+                    color="#ff1493"
+                  />
+                )}
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={handleClose}
+                style={tw`p-1 ml-2`}
+                accessibilityRole="button"
+                accessibilityLabel="Close audiobook player"
+              >
+                <MaterialCommunityIcons name="close" size={28} color="#ff1493" />
+              </TouchableOpacity>
+            </View>
           </TouchableOpacity>
         </ThemedView>
       )}

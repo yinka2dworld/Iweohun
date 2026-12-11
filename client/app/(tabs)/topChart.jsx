@@ -77,7 +77,7 @@ export default function TopChart() {
 
       <FlatList
         data={books}
-        keyExtractor={(item) => item._id?.toString() || Math.random().toString()}
+        keyExtractor={(item, index) => item._id?.toString() || `top-chart-book-${index}`}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={tw`px-6 py-6`}

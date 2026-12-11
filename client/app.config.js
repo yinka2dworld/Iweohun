@@ -8,12 +8,30 @@ export default {
     scheme: "iweohun",
     userInterfaceStyle: "automatic",
 
+    plugins: [
+      [
+        "expo-audio",
+        {
+          // Keep the playback service/notification alive when the app is
+          // minimized (iOS UIBackgroundModes + Android media playback service).
+          enableBackgroundPlayback: true,
+          // The app only plays audiobooks; it never records audio.
+          recordAudioAndroid: false,
+          microphonePermission: false,
+        },
+      ],
+      // Stops playback when the app is swiped away from recents or when the
+      // media notification is dismissed. See scripts/patch-expo-audio.js.
+      "./plugins/withExpoAudioPlayback",
+    ],
+
     ios: {
       supportsTablet: true,
       bundleIdentifier: "com.yourname.iweohun",
       buildNumber: "1",
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
+        UIBackgroundModes: ["audio"],
       },
     },
 
@@ -24,7 +42,10 @@ export default {
         foregroundImage: "./assets/images/logo.png",
         backgroundColor: "#ffffff",
       },
-      permissions: [],
+      permissions: [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+      ],
     },
 
     extra: {

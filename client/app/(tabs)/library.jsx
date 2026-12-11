@@ -127,21 +127,26 @@ export default function Library() {
       ) : (
         <FlatList
           data={savedBooks}
-          keyExtractor={(item) => item._id?.toString() || Math.random().toString()}
+          keyExtractor={(item, index) => item._id?.toString() || `saved-book-${index}`}
           contentContainerStyle={tw`py-6 px-6`}
           renderItem={({ item }) => (
-            <TouchableOpacity onPress={() => router.push(`/book-details/${item._id}`)}>
+            <View>
               <LinearGradient colors={['#070c70', '#ff1493']} style={tw`mb-4 p-4 rounded-lg`}>
                 <View style={tw`flex-row`}>
-                  <Image source={{ uri: item.bookCover }} style={tw`w-20 h-25 rounded-lg mr-4`} />
-                  <View style={tw`flex-1 justify-center`}>
-                    <ThemedText style={tw`text-lg font-bold text-white`}>
-                      {item.bookName}
-                    </ThemedText>
-                    <ThemedText style={tw`text-sm text-white`}>
-                      {item.bookAuthor}
-                    </ThemedText>
-                  </View>
+                  <TouchableOpacity
+                    onPress={() => router.push(`/book-details/${item._id}`)}
+                    style={tw`flex-1 flex-row items-center`}
+                  >
+                    <Image source={{ uri: item.bookCover }} style={tw`w-20 h-25 rounded-lg mr-4`} />
+                    <View style={tw`flex-1 justify-center`}>
+                      <ThemedText style={tw`text-lg font-bold text-white`}>
+                        {item.bookName}
+                      </ThemedText>
+                      <ThemedText style={tw`text-sm text-white`}>
+                        {item.bookAuthor}
+                      </ThemedText>
+                    </View>
+                  </TouchableOpacity>
                   <TouchableOpacity
                     onPress={(event) => handlePress(item, event)}
                     style={tw`justify-center pl-2`}
@@ -150,7 +155,7 @@ export default function Library() {
                   </TouchableOpacity>
                 </View>
               </LinearGradient>
-            </TouchableOpacity>
+            </View>
           )}
         />
       )}
@@ -173,10 +178,10 @@ export default function Library() {
             ]}
           >
             <TouchableOpacity onPress={() => handleRemove(selectedBook._id)} style={tw`p-3`}>
-              <ThemedText style={tw`text-lg text-white`}>Remove from Library</ThemedText>
+              <ThemedText style={[tw`text-lg`, { color: textColor }]}>Remove from Library</ThemedText>
             </TouchableOpacity>
             <TouchableOpacity onPress={handleShare} style={tw`p-3`}>
-              <ThemedText style={tw`text-lg text-white`}>Share book</ThemedText>
+              <ThemedText style={[tw`text-lg`, { color: textColor }]}>Share book</ThemedText>
             </TouchableOpacity>
           </Pressable>
         </Pressable>

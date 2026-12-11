@@ -44,10 +44,7 @@ const upload = multer({
 router.get('/books', tokenChecker, getBooks);
 router.get('/books/:language', tokenChecker, getLanguageBooks);
 router.get('/book/:_id', tokenChecker, getBook);
-<<<<<<< HEAD
-=======
 router.post('/addBook', tokenChecker, upload.any(), addBook);
->>>>>>> f2780159c4f959ab1a343223f0569019255c3da6
 router.put('/updateBook/:bookId', tokenChecker, upload.any(), updateBook);
 router.delete('/deleteBook/:_id', tokenChecker, deleteBook);
 router.get('/searchBar', searchBook);

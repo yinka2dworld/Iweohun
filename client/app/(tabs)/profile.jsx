@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View,
   Image,
@@ -7,7 +7,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import tw from 'twrnc';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import { ThemedText } from '@/components/ThemedText';
@@ -23,7 +23,8 @@ export default function Profile() {
   const [error, setError] = useState(null);
 
   const backgroundColor = useThemeColor({}, 'background');
-  const buttonColor = '#070c70';
+  const buttonColor = useThemeColor({}, 'primary');
+  const buttonTextColor = useThemeColor({}, 'onPrimary');
   const textColor = useThemeColor({}, 'text');
 
   const sampleUser = {
@@ -54,9 +55,11 @@ export default function Profile() {
     }
   }, [router]);
 
-  useEffect(() => {
+  useFocusEffect(
+    useCallback(() => {
     getUserData();
-  }, [getUserData]);
+    }, [getUserData])
+  );
 
   if (error) {
     return (
@@ -100,22 +103,26 @@ export default function Profile() {
             iconName="cog-outline"
             onPress={() => router.push('/screens/settings')}
             buttonColor={buttonColor}
+            buttonTextColor={buttonTextColor}
           />
         
 <ProfileButton label="Terms & Privacy"
  iconName="shield-lock-outline" 
  onPress={() => router.push('/screens/terms-policy')} 
- buttonColor={buttonColor}/>
+ buttonColor={buttonColor}
+ buttonTextColor={buttonTextColor}/>
 
 <ProfileButton label="About Iweohun"
  iconName="book-open-page-variant" 
  onPress={() => router.push('/screens/about-iweohun')}
- buttonColor={buttonColor}/>
+ buttonColor={buttonColor}
+ buttonTextColor={buttonTextColor}/>
 
 <ProfileButton label="About Okin Technologies"
  iconName="domain" 
  onPress={() => router.push('/screens/about-okin')} 
- buttonColor={buttonColor}/>
+ buttonColor={buttonColor}
+ buttonTextColor={buttonTextColor}/>
 
 
         </ThemedView>
@@ -124,7 +131,7 @@ export default function Profile() {
   );
 }
 
-function ProfileButton({ label, iconName, onPress, buttonColor }) {
+function ProfileButton({ label, iconName, onPress, buttonColor, buttonTextColor }) {
   return (
   <TouchableOpacity
   onPress={onPress}
@@ -133,8 +140,8 @@ function ProfileButton({ label, iconName, onPress, buttonColor }) {
     { backgroundColor: buttonColor },
   ]}
 >
-  <MaterialCommunityIcons name={iconName} size={22} color="white" />
-  <ThemedText style={tw`text-white text-lg font-semibold ml-3`}>
+  <MaterialCommunityIcons name={iconName} size={22} color={buttonTextColor} />
+  <ThemedText style={[tw`text-lg font-semibold ml-3`, { color: buttonTextColor }]}>
     {label}
   </ThemedText>
 </TouchableOpacity>
