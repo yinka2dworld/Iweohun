@@ -1,3 +1,8 @@
+const googleIosClientId = process.env.GOOGLE_IOS_CLIENT_ID || "";
+const googleIosUrlScheme = googleIosClientId.endsWith(".apps.googleusercontent.com")
+  ? `com.googleusercontent.apps.${googleIosClientId.replace(".apps.googleusercontent.com", "")}`
+  : null;
+
 export default {
   expo: {
     name: "Iweohun",
@@ -9,6 +14,15 @@ export default {
     userInterfaceStyle: "automatic",
 
     plugins: [
+      ...(googleIosUrlScheme
+        ? [[
+        "@react-native-google-signin/google-signin",
+        {
+          // The native plugin requires the reversed iOS client ID URL scheme.
+          iosUrlScheme: googleIosUrlScheme,
+        },
+      ]]
+        : []),
       [
         "expo-audio",
         {
@@ -27,7 +41,7 @@ export default {
 
     ios: {
       supportsTablet: true,
-      bundleIdentifier: "com.yourname.iweohun",
+      bundleIdentifier: "com.yinka2Dworld.iweohun",
       buildNumber: "1",
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
@@ -36,7 +50,7 @@ export default {
     },
 
     android: {
-      package: "com.yourname.iweohun",
+      package: "com.yinka2Dworld.iweohun",
       versionCode: 1,
       adaptiveIcon: {
         foregroundImage: "./assets/images/logo.png",
@@ -50,12 +64,14 @@ export default {
 
     extra: {
       API_BASE_URL: process.env.API_BASE_URL,
+      googleWebClientId: process.env.GOOGLE_CLIENT_ID,
+      googleIosClientId,
       eas: {
-        projectId: "98768076-0022-444e-bbc9-3493f478cb0f",
+        projectId: "71d5ec1a-678c-4608-88f3-f208907b27aa",
       },
     },
     updates: {
-      url: "https://u.expo.dev/98768076-0022-444e-bbc9-3493f478cb0f",
+      url: "https://u.expo.dev/71d5ec1a-678c-4608-88f3-f208907b27aa",
     },
     runtimeVersion: {
       policy: "appVersion",

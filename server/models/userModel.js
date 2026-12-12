@@ -44,15 +44,21 @@ const userSchema = new Schema(
 
     password: {
       type: String,
-      required: [true, 'Password is required'],
       select: false,
     },
 
     phoneNumber: {
       type: String,
-      required: [true, 'Phone number is required'],
       unique: true,
+      sparse: true,
       trim: true,
+    },
+
+    googleId: {
+      type: String,
+      unique: true,
+      sparse: true,
+      select: false,
     },
 
     email: {

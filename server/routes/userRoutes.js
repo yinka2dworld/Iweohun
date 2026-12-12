@@ -9,6 +9,7 @@ import {
   users,
   getCreatorPaymentInfo,
   updateCreatorPaymentInfo,
+  googleAuth,
 } from '../controllers/userControllers.js';
 import { tokenChecker } from '../middleware/auth.js';
 
@@ -17,6 +18,7 @@ const router = express.Router();
 // Public authentication
 router.post('/signup', signup);
 router.post('/login', login);
+router.post('/auth/google', googleAuth);
 
 // Account
 router.get('/user/:_id', tokenChecker, user);

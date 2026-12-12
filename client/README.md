@@ -48,3 +48,17 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Google Sign-In setup
+
+Google Sign-In uses a native development build (Expo Go cannot load this native
+module). Create OAuth 2.0 clients in the same Google Cloud project:
+
+1. Create a **Web application** client and put its ID in `GOOGLE_CLIENT_ID` in
+   `client/.env` and `server/.env`.
+2. Create an **iOS** client for `com.yinka2Dworld.iweohun` and put its ID in
+   `GOOGLE_IOS_CLIENT_ID` in `client/.env`.
+3. Create an **Android** client for `com.yinka2Dworld.iweohun`, adding the SHA-1
+   fingerprints for each debug/release signing certificate.
+4. Build a native app after changing these values (`npx expo prebuild` followed
+   by an Android/iOS development build). Do not put `GOOGLE_CLIENT_SECRET` in
+   the client; the server only verifies Google ID tokens.

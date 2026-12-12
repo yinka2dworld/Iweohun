@@ -2,6 +2,7 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import User from '../models/userModel.js';
+import { OAuth2Client } from 'google-auth-library';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^\+?\d{7,15}$/;
@@ -9,6 +10,7 @@ const ADMIN_ROLES = ['admin', 'superAdmin'];
 
 const isAdmin = (role) => ADMIN_ROLES.includes(role);
 const isSelf = (req, id) => String(req.user?._id) === String(id);
+const googleClient = new OAuth2Client();
 
 const sanitizeUser = (user) => {
   if (!user) return null;
@@ -118,6 +120,10 @@ export const login = async (req, res) => {
       return res.status(401).json({ message: 'Invalid username or password.' });
     }
 
+    if (!user.password) {
+      return res.status(401).json({ message: 'This account uses Google Sign-In.' });
+    }
+
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
       return res.status(401).json({ message: 'Invalid username or password.' });
@@ -147,6 +153,60 @@ export const login = async (req, res) => {
     return res
       .status(500)
       .json({ message: 'Something went wrong. Please try again later.', ...devError(error) });
+  }
+};
+
+export const googleAuth = async (req, res) => {
+  const idToken = String(req.body?.idToken || '');
+  if (!idToken) return res.status(400).json({ message: 'Google identity token is required.' });
+  if (!process.env.GOOGLE_CLIENT_ID) {
+    return res.status(503).json({ message: 'Google authentication is not configured.' });
+  }
+
+  try {
+    const ticket = await googleClient.verifyIdToken({
+      idToken,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+    const payload = ticket.getPayload();
+    if (!payload?.sub || !payload.email || payload.email_verified !== true) {
+      return res.status(401).json({ message: 'Google account verification failed.' });
+    }
+
+    let user = await User.findOne({ $or: [{ googleId: payload.sub }, { email: payload.email.toLowerCase() }] });
+    if (!user) {
+      const base = payload.email.split('@')[0].replace(/[^a-zA-Z0-9_]/g, '').slice(0, 32) || 'user';
+      let username = base;
+      let suffix = 1;
+      while (await User.exists({ username })) username = `${base.slice(0, 39 - String(suffix).length)}${suffix++}`;
+      user = await User.create({
+        googleId: payload.sub,
+        username,
+        email: payload.email.toLowerCase(),
+        fullName: payload.name || undefined,
+        profilePhoto: payload.picture || undefined,
+      });
+    } else if (!user.googleId) {
+      user.googleId = payload.sub;
+      if (!user.fullName && payload.name) user.fullName = payload.name;
+      if (!user.profilePhoto && payload.picture) user.profilePhoto = payload.picture;
+      await user.save();
+    }
+
+    if (user.activityStatus === 'isSuspended') {
+      return res.status(403).json({ message: 'This account has been suspended.' });
+    }
+    return res.status(200).json({
+      message: 'Google authentication successful.',
+      userId: user._id,
+      username: user.username,
+      role: user.role,
+      token: signToken(user),
+      user: sanitizeUser(user),
+    });
+  } catch (error) {
+    console.error('Google authentication error:', error.message);
+    return res.status(401).json({ message: 'Google authentication failed.' });
   }
 };
 

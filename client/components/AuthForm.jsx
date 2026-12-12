@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Image, TextInput, TouchableOpacity, View, Pressable, Alert } from 'react-native';
+import { Image, TextInput, TouchableOpacity, View, Pressable, Alert, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
+import Constants from 'expo-constants';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import tw from 'twrnc';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import SecureStore from '@/lib/SecureStore';
@@ -11,6 +13,17 @@ import { ThemedView } from '@/components/ThemedView';
 import { ThemedText } from '@/components/ThemedText';
 
 const logo = require('../assets/images/logo.png');
+
+const googleWebClientId = Constants.expoConfig?.extra?.googleWebClientId;
+const googleIosClientId = Constants.expoConfig?.extra?.googleIosClientId;
+const googleConfigured = Platform.OS !== 'web' && Boolean(googleWebClientId);
+
+if (googleConfigured) {
+  GoogleSignin.configure({
+    webClientId: googleWebClientId,
+    ...(googleIosClientId ? { iosClientId: googleIosClientId } : {}),
+  });
+}
 
 export default function AuthForm({ type }) {
   const router = useRouter();
@@ -135,6 +148,35 @@ export default function AuthForm({ type }) {
     }
   };
 
+  const handleGoogleAuth = async () => {
+    if (!googleConfigured) {
+      setError('Google Sign-In is not configured for this build.');
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    try {
+      await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+      const result = await GoogleSignin.signIn();
+      if (result.type !== 'success' || !result.data.idToken) return;
+
+      const response = await apiClient.post('/auth/google', { idToken: result.data.idToken });
+      const { userId, role, token, username } = response.data || {};
+      if (!token || !userId) throw new Error('The server did not return a valid session.');
+
+      await SecureStore.setItemAsync('userId', String(userId));
+      await SecureStore.setItemAsync('userRole', String(role || 'user'));
+      await SecureStore.setItemAsync('authToken', String(token));
+      await SecureStore.setItemAsync('username', String(username || result.data.user.email));
+      router.replace('/(tabs)/main');
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Google authentication failed. Please try again.'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <ThemedView style={tw`flex-1 items-center pt-20`} backgroundColor={backgroundColor}>
       <Image source={logo} style={tw`h-30 w-40 pb-10`} resizeMode="contain" />
@@ -212,6 +254,16 @@ export default function AuthForm({ type }) {
         <ThemedText style={tw`text-center py-2 text-xs`} type="link">
           OR {isSignup ? 'SIGN UP' : 'LOGIN'} WITH
         </ThemedText>
+
+        <Pressable
+          style={[tw`h-11 border rounded-md items-center justify-center`, { borderColor: boxColor }]}
+          onPress={handleGoogleAuth}
+          disabled={loading}
+        >
+          <ThemedText style={tw`text-lg font-bold`} color={textColor}>
+            Continue with Google
+          </ThemedText>
+        </Pressable>
       </ThemedView>
 
       <ThemedText type="link" style={tw`text-center`}>

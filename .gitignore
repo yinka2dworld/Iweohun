@@ -1,2 +1,8 @@
 config.bat
 node_modules
+
+# Local credentials and generated environment snapshots
+.env
+.env.*
+!.env.example
+.lh/
