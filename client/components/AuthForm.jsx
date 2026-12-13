@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Image, TextInput, TouchableOpacity, View, Pressable, Alert, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
-import Constants from 'expo-constants';
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import tw from 'twrnc';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import SecureStore from '@/lib/SecureStore';
@@ -16,9 +15,15 @@ const logo = require('../assets/images/logo.png');
 
 const googleWebClientId = Constants.expoConfig?.extra?.googleWebClientId;
 const googleIosClientId = Constants.expoConfig?.extra?.googleIosClientId;
-const googleConfigured = Platform.OS !== 'web' && Boolean(googleWebClientId);
+const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+const googleConfigured = Platform.OS !== 'web' && !isExpoGo && Boolean(googleWebClientId);
+
+// Expo Go does not contain the native Google Sign-In module. Load it lazily so
+// Expo Go can still be used for email/password testing without crashing.
+let GoogleSignin;
 
 if (googleConfigured) {
+  ({ GoogleSignin } = require('@react-native-google-signin/google-signin'));
   GoogleSignin.configure({
     webClientId: googleWebClientId,
     ...(googleIosClientId ? { iosClientId: googleIosClientId } : {}),

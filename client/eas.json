@@ -1,6 +1,7 @@
 {
   "cli": {
-    "version": ">= 3.19.0"
+    "version": ">= 3.19.0",
+    "appVersionSource": "remote"
   },
   "build": {
     "development": {
@@ -11,15 +12,17 @@
     },
     "preview": {
       "distribution": "internal",
+      "environment": "preview",
+      "channel": "preview",
       "android": {
         "buildType": "apk"
       },
-      "ios": {
-        "simulator": true
-      }
+      "ios": {}
     },
     "production": {
-      "distribution": "store"
+      "distribution": "store",
+      "environment": "production",
+      "channel": "production"
     }
   },
   "submit": {
