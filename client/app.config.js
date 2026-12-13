@@ -13,6 +13,10 @@ export default {
     scheme: "iweohun",
     userInterfaceStyle: "automatic",
 
+    web: {
+      favicon: "./assets/images/favicon.png",
+    },
+
     plugins: [
       ...(googleIosUrlScheme
         ? [[
